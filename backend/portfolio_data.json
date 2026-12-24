@@ -3,10 +3,10 @@
     "name": "Sachin Suresh",
     "title": "AI / ML Engineer",
     "headline": "I build agentic AI systems that ship to production.",
-    "summary": "Lead AI Engineer Intern at Capmob Financial Services and Computer Science undergrad at Dayananda Sagar College of Engineering. I design LLM agents, RAG pipelines and ML-driven decision systems end to end, from the model loop to the AWS infrastructure and CI gates that keep them running.",
+    "summary": "Forward Deployed Engineer Intern at Superleap, Lead AI Engineer Intern at Capmob Financial Services and Computer Science undergrad at Dayananda Sagar College of Engineering. I design LLM agents, RAG pipelines and ML-driven decision systems end to end, from the model loop to the AWS infrastructure and CI gates that keep them running.",
     "location": "Bangalore, India",
     "email": "sachin.samprit@gmail.com",
-    "status": "Lead AI Engineer Intern @ Capmob",
+    "status": "Forward Deployed Engineer Intern @ Superleap",
     "resume_url": "/Sachin_Suresh.pdf"
   },
   "education": [
@@ -21,6 +21,25 @@
   ],
   "experience": [
     {
+      "company": "Superleap AI CRM",
+      "role": "Forward Deployed Engineer Intern",
+      "start_date": "Oct 2026",
+      "end_date": "Present",
+      "mode": "On-site",
+      "description": "Configuring Superleap CRM for clients and keeping their live automations running.",
+      "highlights": [
+        "Configured CRM workspaces, custom forms and workflow automations for clients based on their business requirements, driving AI adoption across sales and operations workflows.",
+        "Analyzed client business workflows and gave practical process feedback that helped teams streamline operations and get more out of the CRM.",
+        "Handled quick debugging and error fixes on live client automations and integrations to keep operations running smoothly."
+      ],
+      "tags": [
+        "CRM",
+        "Workflow automation",
+        "AI adoption",
+        "Integrations"
+      ]
+    },
+    {
       "company": "Capmob Financial Services",
       "role": "Lead AI Engineer Intern",
       "start_date": "Jun 2026",
@@ -30,7 +49,7 @@
       "description": "Leading the AI engineering of Capmob AI, an SME lending platform built on FastAPI and AWS Bedrock.",
       "highlights": [
         "Architected Capmob AI, an SME lending platform on FastAPI + AWS Bedrock: an adaptive interview engine, a deterministic 50-parameter CapScore credit-scoring model with lender-policy fit, and event-driven document ingestion (S3, SQS, Postgres) with concurrent classification and sub-minute extraction.",
-        "Automated partner onboarding with Zoho: referral CRM lead sync, Zoho Sign agreements with template prefill, and webhook handling with missed-webhook reconciliation and capped retries; added KYC autofill from PDF uploads in a single classify-and-extract call.",
+        "Engineered a multi-tenant bank statement analyzer for CAM report generation: parallel chunk-level extraction and enrichment with per-tenant concurrency caps and backoff-with-jitter retries against Bedrock quotas, sized for 2,000 pages/min per tenant at scale.",
         "Managed AWS infrastructure (ECS/Fargate, RDS, ALB, Route 53/ACM, Secrets Manager, KMS, DynamoDB) with CI security gates (Semgrep, Gitleaks, pip-audit, coverage thresholds); built the company website on a custom headless CMS, saving $300+/month in licensing."
       ],
       "tags": [
@@ -40,7 +59,6 @@
         "S3 / SQS",
         "ECS Fargate",
         "DynamoDB",
-        "Zoho",
         "GitHub Actions"
       ]
     },
@@ -374,6 +392,12 @@
     "DagsHub"
   ],
   "achievements": [
+    {
+      "title": "Open source: 2 merged PRs in Headlamp",
+      "description": "Contributions to headlamp-k8s plugins: patched a Secret-data leak to LLM providers in the AI Assistant plugin (with regression tests) and fixed the Flux Sources namespace filter.",
+      "date": "Oct 2026",
+      "link": "https://github.com/headlamp-k8s/plugins/pulls?q=is%3Apr+is%3Amerged+author%3ASachin-0001"
+    },
     {
       "title": "Runner-up, BotCraft",
       "description": "Runner-up among 100+ teams for a Discord automation bot in Python with an event-driven architecture and slash-command integrations.",
