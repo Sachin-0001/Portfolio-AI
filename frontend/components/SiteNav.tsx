@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Sparkle } from './Icons';
 
 const LINKS = [
   { href: '/#experience', label: 'Experience' },
@@ -36,21 +35,21 @@ export default function SiteNav({ resumeUrl }: { resumeUrl: string }) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        solid ? 'border-b border-line bg-bg/90 backdrop-blur-xl' : 'border-b border-transparent'
+        solid ? 'border-b border-line bg-bg' : 'border-b border-transparent'
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
-        <Link href="/" className="font-mono text-sm tracking-tight text-fg">
-          sachin<span className="text-accent">.</span>suresh
+        <Link href="/" className="whitespace-nowrap text-xl text-fg">
+          Sachin Suresh
         </Link>
 
-        <div className="hidden items-center gap-7 text-sm text-muted md:flex">
+        <div className="hidden items-center gap-7 whitespace-nowrap text-base text-muted lg:flex">
           {LINKS.map(l => (
-            <a key={l.href} href={l.href} className="transition-colors hover:text-fg">
+            <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center transition-colors hover:text-accent">
               {l.label}
             </a>
           ))}
-          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-fg">
+          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">
             Résumé
           </a>
         </div>
@@ -58,10 +57,9 @@ export default function SiteNav({ resumeUrl }: { resumeUrl: string }) {
         <div className="flex items-center gap-2">
           <Link
             href="/chatbot"
-            className="group inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-transform hover:scale-[1.03]"
+            className="inline-flex min-h-11 items-center whitespace-nowrap rounded bg-accent px-4 text-base text-accent-ink transition-colors hover:bg-fg"
           >
-            <Sparkle className="h-3.5 w-3.5" />
-            <span className="max-[359px]:sr-only">Ask my AI</span>
+            Ask my AI
           </Link>
           <button
             type="button"
@@ -69,7 +67,7 @@ export default function SiteNav({ resumeUrl }: { resumeUrl: string }) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-fg hover:bg-white/5 md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded text-fg hover:bg-white/5 lg:hidden"
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round">
               {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -79,14 +77,14 @@ export default function SiteNav({ resumeUrl }: { resumeUrl: string }) {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="animate-fade-up border-t border-line px-5 pb-5 pt-2 md:hidden">
+        <div id="mobile-menu" className="animate-fade-up border-t border-line px-5 pb-5 pt-2 lg:hidden">
           <ul className="flex flex-col">
             {LINKS.map(l => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-line py-3.5 text-base text-fg"
+                  className="block border-b border-line py-3.5 text-lg text-fg"
                 >
                   {l.label}
                 </a>
@@ -98,7 +96,7 @@ export default function SiteNav({ resumeUrl }: { resumeUrl: string }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="block py-3.5 text-base text-fg"
+                className="block py-3.5 text-lg text-fg"
               >
                 Résumé
               </a>

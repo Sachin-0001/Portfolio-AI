@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { Send, Sparkle } from './Icons';
+import { Send } from './Icons';
 
 const SUGGESTIONS = [
   'What did you build at Capmob?',
@@ -27,20 +27,19 @@ export default function AskBar() {
           e.preventDefault();
           go(value);
         }}
-        className="flex items-center gap-2 rounded-2xl border border-line-strong bg-surface p-2 pl-4 transition-colors focus-within:border-accent/60"
+        className="flex items-center gap-2 rounded-md border border-line-strong bg-surface p-2 pl-4 transition-colors focus-within:border-accent/60"
       >
-        <Sparkle className="h-4 w-4 shrink-0 text-accent" />
         <input
           value={value}
           onChange={e => setValue(e.target.value)}
           placeholder="Ask anything about my work…"
           aria-label="Ask the portfolio assistant"
-          className="min-w-0 flex-1 bg-transparent py-2 text-base text-fg sm:text-[15px] placeholder:text-faint focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent py-2 text-base text-fg placeholder:text-muted focus:outline-none"
         />
         <button
           type="submit"
           aria-label="Ask"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-ink transition-transform hover:scale-105"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-accent text-accent-ink transition-colors hover:bg-fg"
         >
           <Send className="h-4 w-4" />
         </button>
@@ -51,7 +50,7 @@ export default function AskBar() {
             key={s}
             type="button"
             onClick={() => go(s)}
-            className="rounded-full border border-line px-3.5 py-1.5 text-[13px] text-muted transition-colors hover:border-line-strong hover:text-fg"
+            className="min-h-11 rounded border border-line-strong px-3.5 py-1.5 text-left text-sm text-fg/80 transition-colors hover:border-accent hover:text-accent"
           >
             {s}
           </button>

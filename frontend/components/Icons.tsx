@@ -40,12 +40,6 @@ export const Send = (p: IconProps) => (
   </svg>
 );
 
-export const Sparkle = (p: IconProps) => (
-  <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" {...p}>
-    <path d="M12 2.5c.4 4.6 2.9 7.1 7.5 7.5-4.6.4-7.1 2.9-7.5 7.5-.4-4.6-2.9-7.1-7.5-7.5 4.6-.4 7.1-2.9 7.5-7.5Zm6.5 12c.2 2 1.3 3.1 3.3 3.3-2 .2-3.1 1.3-3.3 3.3-.2-2-1.3-3.1-3.3-3.3 2-.2 3.1-1.3 3.3-3.3Z" />
-  </svg>
-);
-
 export const Mail = (p: IconProps) => (
   <svg viewBox="0 0 24 24" width="1em" height="1em" {...stroke} {...p}>
     <rect x="3" y="5" width="18" height="14" rx="2" />

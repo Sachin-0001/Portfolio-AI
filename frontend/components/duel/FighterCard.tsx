@@ -10,7 +10,7 @@ export function Avatar({ name, url, side, size = 72 }: { name: string; url?: str
     .join('');
   return (
     <div
-      className="relative shrink-0 overflow-hidden rounded-2xl border-2 bg-surface-2"
+      className="relative shrink-0 overflow-hidden rounded-md border-2 bg-surface-2"
       style={{ width: size, height: size, borderColor: SIDE_COLOR[side] }}
     >
       {url ? (
@@ -19,7 +19,7 @@ export function Avatar({ name, url, side, size = 72 }: { name: string; url?: str
         <img src={url} alt="" crossOrigin="anonymous" className="h-full w-full object-cover" />
       ) : (
         <span
-          className="flex h-full w-full items-center justify-center font-mono font-medium"
+          className="flex h-full w-full items-center justify-center"
           style={{ color: SIDE_COLOR[side], fontSize: size * 0.34 }}
         >
           {initials}
@@ -50,45 +50,40 @@ export default function FighterCard({
     { label: 'Experience', value: years(fighter.stats.experience_months) },
     { label: 'Projects', value: fighter.stats.projects },
     { label: 'Skills', value: fighter.stats.skills },
-    { label: 'GitHub ★', value: fighter.github ? fighter.github.stars : '–' },
+    { label: 'Stars', value: fighter.github ? fighter.github.stars : '–' },
   ];
 
   return (
-    <div className={`card relative overflow-hidden p-5 sm:p-6 ${className}`}>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -top-24 h-48 w-48 rounded-full opacity-25 blur-3xl"
-        style={{ background: color, [side === 'challenger' ? 'left' : 'right']: '-3rem' }}
-      />
-      <p className="relative font-mono text-[11px] uppercase tracking-[0.2em]" style={{ color }}>
+    <div className={`card p-5 sm:p-6 ${className}`}>
+      <p className="label" style={{ color }}>
         {corner}
       </p>
-      <div className="relative mt-4 flex items-center gap-4">
+      <div className="mt-4 flex items-center gap-4">
         <Avatar name={fighter.name} url={fighter.github?.avatar_url} side={side} />
         <div className="min-w-0 flex-1">
           {/* Two lines rather than truncate: at 320px a full name only gets ~150px next to the avatar */}
-          <h3 className="line-clamp-2 text-xl font-medium leading-tight text-fg [overflow-wrap:anywhere] sm:text-2xl">{fighter.name}</h3>
+          <h3 className="line-clamp-2 text-2xl leading-tight text-fg [overflow-wrap:anywhere] sm:text-3xl">{fighter.name}</h3>
           <p className="mt-0.5 line-clamp-2 text-sm text-muted [overflow-wrap:anywhere]">{fighter.headline}</p>
           {fighter.github ? (
             <a
               href={fighter.github.profile_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1.5 inline-flex max-w-full items-center gap-1.5 font-mono text-xs text-faint hover:text-fg"
+              className="mt-1.5 inline-flex max-w-full items-center gap-1.5 text-sm text-muted hover:text-fg"
             >
               <GitHub className="h-3 w-3 shrink-0" />
               <span className="truncate">@{fighter.github.username}</span>
             </a>
           ) : (
-            <p className="mt-1.5 font-mono text-xs text-faint">no GitHub found</p>
+            <p className="mt-1.5 text-sm text-muted">no GitHub found</p>
           )}
         </div>
       </div>
-      <dl className="relative mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {stats.map(s => (
-          <div key={s.label} className="rounded-xl border border-line bg-bg/40 px-2 py-2.5 text-center">
-            <dd className="text-lg font-medium text-fg">{s.value}</dd>
-            <dt className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-faint">{s.label}</dt>
+          <div key={s.label} className="flex flex-col-reverse border-t border-line pt-2">
+            <dt className="text-sm text-muted">{s.label}</dt>
+            <dd className="text-2xl text-fg">{s.value}</dd>
           </div>
         ))}
       </dl>
