@@ -1,4 +1,5 @@
 """Runs a duel as a stream of progress events. Nothing about the résumé is stored or logged."""
+import hashlib
 import logging
 import os
 import random
@@ -9,6 +10,7 @@ from typing import Deque, Dict, Iterator, List, Optional
 
 from guard import PromptGuard
 
+from .drive import DriveResume
 from .github import GithubClient, find_github_username, valid_username
 from .history import DuelHistory, summarize
 from .identity import challenger_identity
@@ -51,6 +53,7 @@ class DuelService:
         github: Optional[GithubClient] = None,
         rng: Optional[random.Random] = None,
         history: Optional[DuelHistory] = None,
+        drive: Optional[DriveResume] = None,
     ):
         self.data = portfolio_data
         self.history = history
@@ -60,24 +63,32 @@ class DuelService:
         self.extract_model = os.getenv('DUEL_EXTRACT_MODEL', 'openai/gpt-oss-20b')
         self.judge_model = os.getenv('DUEL_JUDGE_MODEL', os.getenv('GROQ_MODEL', 'openai/gpt-oss-120b'))
         self.fallback_model = os.getenv('GROQ_FALLBACK_MODEL', 'openai/gpt-oss-20b')
-        self.sachin_resume_path = SACHIN_RESUME
+        self.sachin_resume_path = SACHIN_RESUME  # used when Drive is unconfigured or has never answered
+        self.drive = drive or DriveResume.from_env()
+        self._sachin_digest = ''
         self._sachin: Optional[Fighter] = None
         self._sachin_lock = threading.Lock()
 
     def _sachin_profile(self) -> Fighter:
-        """Extracted once per process from Sachin's own résumé; falls back to portfolio data if that fails."""
+        """Extracted once per version of Sachin's own résumé; falls back to portfolio data if that fails."""
         with self._sachin_lock:
-            if self._sachin is None:
-                try:
+            try:
+                data = self.drive.fetch()
+                if data is None:
                     with open(self.sachin_resume_path, 'rb') as f:
-                        text, links = extract_resume(f.read())
-                    self._sachin = extract_fighter(
+                        data = f.read()
+                digest = hashlib.sha256(data).hexdigest()
+                if digest != self._sachin_digest:
+                    text, links = extract_resume(data)
+                    fighter = extract_fighter(
                         self.llm, text, links, model=self.extract_model, fallback_model=self.fallback_model
                     )
-                    self._sachin.name = self.data['profile']['name']
-                except Exception as e:
-                    log.warning("Couldn't extract Sachin's résumé, using portfolio data instead: %s", e)
-                    return sachin_fighter(self.data)  # not cached, so the next duel retries the résumé
+                    fighter.name = self.data['profile']['name']
+                    self._sachin, self._sachin_digest = fighter, digest
+            except Exception as e:  # the digest isn't updated, so the next duel retries
+                log.warning("Couldn't extract Sachin's résumé: %s", e)
+            if self._sachin is None:
+                return sachin_fighter(self.data)
             return self._sachin.model_copy(deep=True)
 
     def sachin(self) -> Fighter:

@@ -6,9 +6,9 @@ const MAX_SHOWN = 18;
 function Column({ title, items, color }: { title: string; items: string[]; color?: string }) {
   return (
     <div className="card min-w-0 p-5">
-      <h4 className="flex items-baseline justify-between gap-3 font-mono text-xs uppercase tracking-[0.18em]" style={{ color }}>
+      <h4 className="flex items-baseline justify-between gap-3 text-xl" style={{ color }}>
         <span className="min-w-0 [overflow-wrap:anywhere]">{title}</span>
-        <span className="shrink-0 text-faint">{items.length}</span>
+        <span className="shrink-0 text-muted">{items.length}</span>
       </h4>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {items.slice(0, MAX_SHOWN).map(s => (
@@ -17,7 +17,7 @@ function Column({ title, items, color }: { title: string; items: string[]; color
           </span>
         ))}
         {items.length > MAX_SHOWN && <span className="chip">+{items.length - MAX_SHOWN} more</span>}
-        {items.length === 0 && <span className="text-sm text-faint">None</span>}
+        {items.length === 0 && <span className="text-sm text-muted">None</span>}
       </div>
     </div>
   );

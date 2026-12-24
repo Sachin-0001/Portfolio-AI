@@ -10,26 +10,26 @@ function SideScore({ round, side, name }: { round: Round; side: Side; name: stri
   return (
     <div className={`min-w-0 ${mirror ? 'sm:text-right' : ''}`}>
       <div className={`flex items-baseline gap-2 ${mirror ? 'sm:flex-row-reverse' : ''}`}>
-        <span className="shrink-0 text-3xl font-medium tabular-nums tracking-tight sm:text-4xl" style={{ color: lost ? 'var(--faint)' : SIDE_COLOR[side] }}>
+        <span className="shrink-0 text-4xl tabular-nums sm:text-5xl" style={{ color: lost ? 'var(--faint)' : SIDE_COLOR[side] }}>
           {s.score}
         </span>
-        <span className="min-w-0 truncate font-mono text-xs text-faint">{name}</span>
+        <span className="min-w-0 truncate text-base text-muted">{name}</span>
       </div>
       <div className="mt-2">
         <ScoreBar value={s.score} color={SIDE_COLOR[side]} align={mirror ? 'right-sm' : 'left'} dim={lost} />
       </div>
       {s.breakdown && (
-        <p className="mt-2 font-mono text-[11px] text-faint">
-          Grades {s.breakdown.grades ?? 'not listed'} · Achievements {s.breakdown.achievements}
+        <p className="mt-2 text-sm text-muted">
+          Grades {s.breakdown.grades ?? 'not listed'}, achievements {s.breakdown.achievements}
         </p>
       )}
       {s.evidence.length > 0 && (
         <ul className="mt-3 space-y-1.5">
           {s.evidence.map(e => (
-            <li key={e} className="text-[13px] leading-snug text-muted [overflow-wrap:anywhere]">
-              <span className="font-serif text-base italic text-faint">“</span>
+            <li key={e} className="text-sm leading-snug text-muted [overflow-wrap:anywhere]">
+              “
               {e}
-              <span className="font-serif text-base italic text-faint">”</span>
+              ”
             </li>
           ))}
         </ul>
@@ -48,12 +48,12 @@ export default function RoundCard({ round, index, names }: { round: Round; index
     <article className="card animate-fade-up relative overflow-hidden p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="min-w-0">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-faint">Round {index + 1}</p>
-          <h3 className="mt-1 text-xl font-medium text-fg sm:text-2xl">{round.title}</h3>
-          <p className="text-sm text-faint">{round.subtitle}</p>
+          <p className="label text-muted">Round {index + 1}</p>
+          <h3 className="text-2xl text-fg sm:text-3xl">{round.title}</h3>
+          <p className="text-base text-muted">{round.subtitle}</p>
         </div>
         <span
-          className="animate-slam max-w-full rounded-full border px-3 py-1 font-mono text-xs [overflow-wrap:anywhere]"
+          className="animate-slam max-w-full rounded border px-3 py-1 text-base [overflow-wrap:anywhere]"
           style={{ color: badge.color, borderColor: badge.color, animationDelay: '700ms' }}
         >
           {badge.text}
@@ -65,7 +65,7 @@ export default function RoundCard({ round, index, names }: { round: Round; index
         <SideScore round={round} side="sachin" name={names.sachin} />
       </div>
 
-      <p className="mt-5 border-t border-line pt-4 font-serif text-lg italic leading-snug text-fg/90 [overflow-wrap:anywhere] sm:mt-6">{round.commentary}</p>
+      <p className="mt-5 border-t border-line pt-4 text-lg leading-snug text-fg/90 [overflow-wrap:anywhere] sm:mt-6">{round.commentary}</p>
     </article>
   );
 }

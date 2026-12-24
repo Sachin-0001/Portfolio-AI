@@ -13,10 +13,10 @@ TOP_K = 6
 # (question, ids of documents that answer it). Many are paraphrased on purpose, with no shared keywords.
 CASES: List[Tuple[str, List[str]]] = [
     ("Who is Sachin?", ["profile"]),
-    ("Where are you working right now?", ["experience:capmob-financial-services", "profile"]),
+    ("Where are you working right now?", ["experience:superleap-ai-crm", "experience:capmob-financial-services", "profile"]),
     ("Have you built a credit risk model?", ["experience:capmob-financial-services"]),
     ("What cloud infrastructure have you managed?", ["experience:capmob-financial-services"]),
-    ("Have you integrated with a CRM or e-signature tool?", ["experience:capmob-financial-services"]),
+    ("Have you worked with a CRM?", ["experience:superleap-ai-crm"]),
     ("Did you build dashboards for factories?", ["experience:xtrail-consulting-services"]),
     ("What workflow automation have you done?", ["experience:xtrail-consulting-services"]),
     ("Have you written an agent framework without LangGraph?", ["project:harness"]),

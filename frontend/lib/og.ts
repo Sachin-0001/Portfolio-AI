@@ -13,36 +13,23 @@ export const OG = {
   signal: '#7dd3fc',
 };
 
-/** Soft circular glow. Satori mishandles `closest-side`, so fade to fully transparent well inside the box. */
-export const glow = (rgb: string, alpha: number) => `radial-gradient(circle, rgba(${rgb},${alpha}) 0%, rgba(${rgb},0) 65%)`;
-
 /** One element per word, so wrapped lines never start with a stray space. */
 export const words = (text: string) => text.split(' ').filter(Boolean);
 
-type Font = { name: string; data: ArrayBuffer; style: 'normal' | 'italic'; weight: 400 | 500 };
+type Font = { name: string; data: ArrayBuffer; style: 'normal'; weight: 400 };
 
-/** Fetches a Google Font subset (only the glyphs in `text`) as TTF; next/og can't read woff2. */
-async function googleFont(family: string, text: string, axis = ''): Promise<ArrayBuffer | null> {
+/** Fetches Oswald (only the glyphs in `text`) as TTF; next/og can't read woff2. */
+export async function ogFonts(text: string): Promise<Font[] | undefined> {
   try {
     const css = await (
-      await fetch(`https://fonts.googleapis.com/css2?family=${family}${axis}&text=${encodeURIComponent(text)}`)
+      await fetch(`https://fonts.googleapis.com/css2?family=Oswald:wght@500&text=${encodeURIComponent(text)}`)
     ).text();
     const url = css.match(/src: url\((.+?)\) format\('(opentype|truetype)'\)/)?.[1];
-    return url ? await (await fetch(url)).arrayBuffer() : null;
+    if (!url) return undefined;
+    return [{ name: 'Oswald', data: await (await fetch(url)).arrayBuffer(), style: 'normal', weight: 400 }];
   } catch {
-    return null; // offline build: fall back to the default font rather than failing
+    return undefined; // offline build: fall back to the default font rather than failing
   }
 }
 
-export async function ogFonts(text: { sans: string; mono: string; serif: string }): Promise<Font[]> {
-  const [sans, mono, serif] = await Promise.all([
-    googleFont('Geist', text.sans, ':wght@500'),
-    googleFont('Geist+Mono', text.mono),
-    googleFont('Instrument+Serif', text.serif, ':ital@1'),
-  ]);
-  const fonts: Font[] = [];
-  if (sans) fonts.push({ name: 'Geist', data: sans, style: 'normal', weight: 500 });
-  if (mono) fonts.push({ name: 'Geist Mono', data: mono, style: 'normal', weight: 400 });
-  if (serif) fonts.push({ name: 'Instrument Serif', data: serif, style: 'italic', weight: 400 });
-  return fonts;
-}
+export const OG_FONT_FAMILY = 'Oswald';

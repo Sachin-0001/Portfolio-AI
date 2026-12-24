@@ -5,8 +5,8 @@ const SIZE = 340;
 const C = SIZE / 2;
 const R = 112;
 
-// Short axis labels so they fit at phone widths; the viewBox below is sized to their measured extents
-// (14px mono ≈ 8.4px/char at label radius 128: x ≈ -28…359, y ≈ 33…283).
+// Short axis labels so they fit at phone widths; the viewBox leaves about 70px beside the chart for them
+// (18px condensed ≈ 8px/char at label radius 128: "Open source" ≈ 88px).
 const SHORT: Record<string, string> = {
   experience: 'Experience',
   projects: 'Projects',
@@ -50,8 +50,7 @@ export default function RadarChart({ rounds, names }: { rounds: Round[]; names: 
                 textAnchor={Math.abs(lx - C) < 8 ? 'middle' : lx > C ? 'start' : 'end'}
                 dominantBaseline="middle"
                 fill="var(--muted)"
-                fontFamily="var(--font-mono)"
-                fontSize="14"
+                fontSize="18"
               >
                 {SHORT[r.key] ?? r.title}
               </text>
@@ -75,7 +74,7 @@ export default function RadarChart({ rounds, names }: { rounds: Round[]; names: 
           </g>
         ))}
       </svg>
-      <figcaption className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 font-mono text-xs text-muted">
+      <figcaption className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 text-base text-muted">
         {(['challenger', 'sachin'] as Side[]).map(side => (
           <span key={side} className="inline-flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: SIDE_COLOR[side] }} />

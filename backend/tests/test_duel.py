@@ -185,8 +185,8 @@ def test_months_between():
 def test_sachin_fighter_maps_portfolio_data():
     f = sachin_fighter(DATA, today=date(2026, 10, 1))
     assert f.name == 'Sachin Suresh'
-    assert [r.company for r in f.experience] == ['Capmob Financial Services', 'XTrail Consulting Services']
-    assert f.experience_months == 5 + 6
+    assert [r.company for r in f.experience] == ['Superleap AI CRM', 'Capmob Financial Services', 'XTrail Consulting Services']
+    assert f.experience_months == 1 + 5 + 6  # roles are summed, so concurrent ones both count
     assert len(f.projects) == len(DATA['projects'])
 
 
@@ -276,7 +276,7 @@ def test_sachin_is_extracted_from_his_resume_once_and_falls_back_to_portfolio_da
 
     broken = make_service(FakeLLM())
     broken.sachin_resume_path = str(tmp_path / 'missing.pdf')
-    assert [r.company for r in broken.sachin().experience][0] == 'Capmob Financial Services'
+    assert [r.company for r in broken.sachin().experience][0] == 'Superleap AI CRM'
 
 
 def test_em_dashes_are_removed_from_judge_text():

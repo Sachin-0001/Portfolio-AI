@@ -36,41 +36,41 @@ function DuelRow({ d, highlight }: { d: PublicDuel; highlight: boolean }) {
   // sm+: the two inner wrappers become display:contents so all four parts sit in one row.
   return (
     <li
-      className={`card card-hover flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-5 ${highlight ? 'animate-fade-up border-signal/60' : ''}`}
+      className={`card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-5 ${highlight ? 'animate-fade-up border-signal/60' : ''}`}
     >
       <div className="flex min-w-0 flex-1 items-center gap-3 sm:order-1">
         <Avatar name={d.challenger_name} url={d.challenger_avatar} side="challenger" size={44} />
         <div className="min-w-0 flex-1">
           <p className="flex min-w-0 items-baseline gap-2">
-            <span className="truncate font-medium text-fg">{d.challenger_name}</span>
-            {highlight && <span className="shrink-0 font-mono text-[11px] text-signal">you</span>}
+            <span className="truncate text-lg text-fg">{d.challenger_name}</span>
+            {highlight && <span className="shrink-0 text-xs text-signal">you</span>}
             {d.duel_count > 1 && (
               <span
                 title={`${d.duel_count} duels; the wall shows the latest`}
-                className="shrink-0 whitespace-nowrap font-mono text-[11px] text-faint"
+                className="shrink-0 whitespace-nowrap text-xs text-muted"
               >
                 rematch ×{d.duel_count}
               </span>
             )}
           </p>
-          <p className="truncate text-[13px] text-faint">{d.challenger_headline || 'Challenger'}</p>
+          <p className="truncate text-sm text-muted">{d.challenger_headline || 'Challenger'}</p>
         </div>
       </div>
 
       <div className="flex items-end justify-between gap-4 border-t border-line pt-3 sm:contents">
-        <div className="min-w-0 sm:order-4 sm:w-36 sm:shrink-0 sm:text-right">
-          <p className="truncate text-sm font-medium" style={{ color: v.color }}>
+        <div className="min-w-0 sm:order-4 sm:w-40 sm:shrink-0 sm:text-right">
+          <p className="truncate text-base" style={{ color: v.color }}>
             {v.text}
           </p>
-          <time dateTime={when} className="font-mono text-[11px] text-faint">
+          <time dateTime={when} className="text-xs text-muted">
             {ago(when)}
           </time>
         </div>
 
         <div className="flex shrink-0 flex-col items-end gap-1.5 sm:contents">
-          <p className="font-mono text-sm tabular-nums sm:order-3">
+          <p className="text-lg tabular-nums sm:order-3">
             <span style={{ color: SIDE_COLOR.challenger }}>{d.challenger_total.toFixed(1)}</span>
-            <span className="text-faint"> vs </span>
+            <span className="text-muted"> vs </span>
             <span style={{ color: SIDE_COLOR.sachin }}>{d.sachin_total.toFixed(1)}</span>
           </p>
           {/* One pip per round, coloured by who took it */}
@@ -113,15 +113,12 @@ export default function DuelWall({ refreshKey = 0, highlightId }: { refreshKey?:
     <section className="mt-16 sm:mt-20">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-faint">
-            <span className="text-accent">The wall</span> · recent duels
-          </p>
-          <h2 className="mt-3 text-2xl font-medium tracking-tight text-fg sm:text-3xl">
+          <h2 className="text-3xl text-fg sm:text-4xl">
             Who’s stepped into the arena
           </h2>
         </div>
         {record && record.total > 0 && (
-          <div className="flex flex-wrap gap-2 font-mono text-xs">
+          <div className="flex flex-wrap gap-2 text-xs">
             <span className="chip" style={{ color: SIDE_COLOR.sachin }}>Sachin {record.wins} W</span>
             <span className="chip" style={{ color: SIDE_COLOR.challenger }}>Challengers {record.losses} W</span>
             <span className="chip">{record.draws} draws</span>
@@ -132,7 +129,7 @@ export default function DuelWall({ refreshKey = 0, highlightId }: { refreshKey?:
       {!data ? (
         <ul className="mt-6 space-y-3" aria-busy>
           {[0, 1, 2].map(i => (
-            <li key={i} className="card h-[124px] animate-pulse sm:h-[76px]" />
+            <li key={i} className="card h-[146px] animate-pulse sm:h-[84px]" />
           ))}
         </ul>
       ) : data.duels.length === 0 ? (
@@ -144,7 +141,7 @@ export default function DuelWall({ refreshKey = 0, highlightId }: { refreshKey?:
           ))}
         </ul>
       )}
-      <p className="mt-4 text-xs text-faint">
+      <p className="mt-4 text-sm text-muted">
         Every duel appears here with first name, last initial, headline and scores; never the résumé. Want yours removed?
         Email sachin.samprit@gmail.com.
       </p>
