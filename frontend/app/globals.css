@@ -29,10 +29,10 @@
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
   --color-signal: var(--signal);
-  /* Oswald for headings, Source Sans for everything that is read */
+  /* Oswald for headings, IBM Plex Sans for everything that is read */
   --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
-  --font-sans: var(--font-source-sans), system-ui, sans-serif;
-  --font-mono: var(--font-source-sans), system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-sans), system-ui, sans-serif;
 
   --text-xs: 0.875rem;
   --text-xs--line-height: 1.45;
