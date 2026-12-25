@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { portfolio } from '@/lib/portfolio';
 import SiteNav from '@/components/SiteNav';
-import AgentTrace from '@/components/AgentTrace';
+import ProfileOrbit from '@/components/ProfileOrbit';
 import AskBar from '@/components/AskBar';
-import { ArrowRight, ArrowUpRight, Download, GitHub, Npm, SocialIcon } from '@/components/Icons';
+import { ArrowRight, ArrowUpRight, Download, GitHub, Npm } from '@/components/Icons';
 
 const { profile, education, experience, projects, skill_groups, achievements, socials } = portfolio;
 
@@ -82,24 +82,9 @@ export default function Home() {
                 Résumé
               </a>
             </div>
-            <div className="-ml-3 mt-4 flex items-center">
-              {socials.map(s => (
-                <a
-                  key={s.platform}
-                  href={s.link}
-                  target={s.link.startsWith('mailto:') ? undefined : '_blank'}
-                  rel="noopener noreferrer"
-                  aria-label={s.platform}
-                  title={s.platform}
-                  className="flex h-11 w-11 items-center justify-center rounded text-muted transition-colors hover:text-accent"
-                >
-                  <SocialIcon platform={s.platform} className="h-5 w-5" />
-                </a>
-              ))}
-            </div>
           </div>
 
-          <AgentTrace />
+          <ProfileOrbit name={profile.name} socials={socials} />
         </div>
 
         <dl className="mt-14 grid grid-cols-2 gap-x-8 gap-y-8 border-t border-line-strong pt-8 md:grid-cols-4">

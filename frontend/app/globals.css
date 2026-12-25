@@ -229,6 +229,16 @@ body {
   animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* ───────── Profile orbit (hero) ───────── */
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+.orbit-ring { animation: orbit 36s linear infinite; }
+.orbit-upright { animation: orbit 36s linear infinite reverse; }
+.orbit-reverse { animation-duration: 52s; animation-direction: reverse; }
+.orbit-reverse .orbit-upright { animation-duration: 52s; animation-direction: normal; }
+.orbit:is(:hover, :focus-within) :is(.orbit-ring, .orbit-upright) { animation-play-state: paused; }
+
 @keyframes blink {
   50% { opacity: 0; }
 }
@@ -238,7 +248,7 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .animate-fade-up, .caret { animation: none; }
+  .animate-fade-up, .caret, .orbit-ring, .orbit-upright { animation: none; }
 }
 
 /* ───────── Duel arena ───────── */
