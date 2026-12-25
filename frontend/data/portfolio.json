@@ -3,7 +3,7 @@
     "name": "Sachin Suresh",
     "title": "AI / ML Engineer",
     "headline": "I build agentic AI systems that ship to production.",
-    "summary": "Forward Deployed Engineer Intern at Superleap, Lead AI Engineer Intern at Capmob Financial Services and Computer Science undergrad at Dayananda Sagar College of Engineering. I design LLM agents, RAG pipelines and ML-driven decision systems end to end, from the model loop to the AWS infrastructure and CI gates that keep them running.",
+    "summary": "Forward Deployed Engineer Intern at Superleap and Computer Science undergrad at Dayananda Sagar College of Engineering, previously Founding AI Engineer Intern at Capmob Financial Services. I design LLM agents, RAG pipelines and ML-driven decision systems end to end, from the model loop to the AWS infrastructure and CI gates that keep them running.",
     "location": "Bangalore, India",
     "email": "sachin.samprit@gmail.com",
     "status": "Forward Deployed Engineer Intern @ Superleap",
@@ -41,12 +41,12 @@
     },
     {
       "company": "Capmob Financial Services",
-      "role": "Lead AI Engineer Intern",
+      "role": "Founding AI Engineer Intern",
       "start_date": "Jun 2026",
-      "end_date": "Present",
+      "end_date": "Oct 2026",
       "mode": "Hybrid",
       "link": "https://capmobfinance.com/",
-      "description": "Leading the AI engineering of Capmob AI, an SME lending platform built on FastAPI and AWS Bedrock.",
+      "description": "Led the AI engineering of Capmob AI, an SME lending platform built on FastAPI and AWS Bedrock.",
       "highlights": [
         "Architected Capmob AI, an SME lending platform on FastAPI + AWS Bedrock: an adaptive interview engine, a deterministic 50-parameter CapScore credit-scoring model with lender-policy fit, and event-driven document ingestion (S3, SQS, Postgres) with concurrent classification and sub-minute extraction.",
         "Engineered a multi-tenant bank statement analyzer for CAM report generation: parallel chunk-level extraction and enrichment with per-tenant concurrency caps and backoff-with-jitter retries against Bedrock quotas, sized for 2,000 pages/min per tenant at scale.",
@@ -431,6 +431,10 @@
     {
       "platform": "Kaggle",
       "link": "https://www.kaggle.com/sachin11105"
+    },
+    {
+      "platform": "Hugging Face",
+      "link": "https://huggingface.co/Sachin-0001"
     },
     {
       "platform": "X (Twitter)",
