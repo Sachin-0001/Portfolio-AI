@@ -318,9 +318,6 @@ export default function Home() {
           <div className="mt-7">
             <AskBar />
           </div>
-          <Link href="/about" className="mt-6 inline-flex min-h-11 items-center gap-2 text-muted transition-colors hover:text-accent">
-            How the assistant works <ArrowRight className="h-4 w-4" />
-          </Link>
         </section>
       </main>
 
