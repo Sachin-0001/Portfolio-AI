@@ -11,10 +11,10 @@ const featured = projects.filter(p => p.featured);
 const more = projects.filter(p => !p.featured);
 
 const STATS = [
-  { value: '50', label: 'parameters in the CapScore credit-scoring engine at Capmob' },
-  { value: '299', label: 'tests gating UnBind in CI' },
-  { value: '6', label: 'tools in a from-scratch agent runtime' },
-  { value: education[0]?.cgpa.split(' ')[0] ?? '', label: 'CGPA, B.E. Computer Science, DSCE' },
+  { value: '2,000', label: 'pages a minute, per tenant: what the bank statement analyzer I built at Capmob is sized for' },
+  { value: '2', label: 'merged PRs in Headlamp, a Kubernetes UI, one stopping Secrets from leaking to LLM providers' },
+  { value: '$300+', label: 'saved every month by building Capmob’s website on a custom CMS' },
+  { value: String(experience.length), label: 'internships, from factory dashboards to lending AI to client-facing CRM work' },
 ];
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
