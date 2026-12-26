@@ -39,7 +39,7 @@ export default function SiteNav({ resumeUrl }: { resumeUrl: string }) {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
-        <Link href="/" className="whitespace-nowrap text-xl text-fg">
+        <Link href="/" className="font-display whitespace-nowrap text-xl font-medium text-fg">
           Sachin Suresh
         </Link>
 

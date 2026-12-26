@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Oswald, Source_Sans_3 } from "next/font/google";
+import { Oswald, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 
 const oswald = Oswald({
@@ -8,9 +8,10 @@ const oswald = Oswald({
 });
 
 // Body text: Oswald is condensed and tiring to read at paragraph sizes, so it is kept for headings
-const sourceSans = Source_Sans_3({
-  variable: "--font-source-sans",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 // Absolute base for Open Graph URLs: explicit override, else Vercel's production domain, else local dev
@@ -49,7 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${oswald.variable} ${sourceSans.variable}`}>
+    <html lang="en" className={`${oswald.variable} ${plexSans.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -115,12 +115,6 @@ export default function Chatbot() {
       const text = raw.trim();
       if (!text || isLoading) return;
 
-      if (text.toLowerCase() === '/about') {
-        window.open('/about', '_blank');
-        setInput('');
-        return;
-      }
-
       const history = messagesRef.current
         .filter(m => !m.isError)
         .slice(-HISTORY_TURNS)
@@ -220,9 +214,7 @@ export default function Chatbot() {
             <span className="hidden sm:inline">Portfolio</span>
           </Link>
           <h1 className="text-xl text-fg">S.A.C.H.I.N</h1>
-          <Link href="/about" className="inline-flex min-h-11 items-center text-base text-muted transition-colors hover:text-accent">
-            How it works
-          </Link>
+          <span aria-hidden className="w-4 sm:w-24" />
         </div>
       </header>
 
@@ -348,7 +340,7 @@ export default function Chatbot() {
             </button>
           </form>
           <p className="mt-3 text-sm text-muted">
-            Answers come from my portfolio data. Type <span className="text-fg">/about</span> for the architecture
+            Answers come from my portfolio data.
           </p>
         </div>
       </div>

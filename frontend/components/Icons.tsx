@@ -65,6 +65,14 @@ export const Kaggle = (p: IconProps) => (
   </svg>
 );
 
+// A simple smiling face with two open hands, after the Hugging Face emoji
+export const HuggingFace = (p: IconProps) => (
+  <svg viewBox="0 0 24 24" width="1em" height="1em" {...stroke} {...p}>
+    <circle cx="12" cy="10.5" r="8" />
+    <path d="M8.5 9c.4-.7 1.6-.7 2 0M13.5 9c.4-.7 1.6-.7 2 0M8.5 12.5c1.8 2.4 5.2 2.4 7 0M3 16.5c1.5 0 3.5 1.5 4.5 4M21 16.5c-1.5 0-3.5 1.5-4.5 4" />
+  </svg>
+);
+
 export const XLogo = (p: IconProps) => (
   <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" {...p}>
     <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z" />
@@ -82,6 +90,7 @@ export function SocialIcon({ platform, ...p }: { platform: string } & IconProps)
   if (key.includes("github")) return <GitHub {...p} />;
   if (key.includes("linkedin")) return <LinkedIn {...p} />;
   if (key.includes("kaggle")) return <Kaggle {...p} />;
+  if (key.includes("hugging")) return <HuggingFace {...p} />;
   if (key.includes("twitter") || key.startsWith("x")) return <XLogo {...p} />;
   if (key.includes("mail")) return <Mail {...p} />;
   return <ArrowUpRight {...p} />;
