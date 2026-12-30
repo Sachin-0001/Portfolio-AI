@@ -1,9 +1,6 @@
 import Image from 'next/image';
 import { SocialIcon } from '@/components/Icons';
-import type { Social } from '@/lib/portfolio';
-
-// Served by GitHub, so a new profile picture there shows up here too
-const AVATAR = 'https://avatars.githubusercontent.com/u/168210869?v=4';
+import { AVATAR_URL, type Social } from '@/lib/portfolio';
 
 /** One ring of links. The ring turns and each link turns back by the same amount, so icons stay upright. */
 function Ring({ links, className, startAngle }: { links: Social[]; className: string; startAngle: number }) {
@@ -50,7 +47,7 @@ export default function ProfileOrbit({ name, socials }: { name: string; socials:
       <Ring links={socials.slice(split)} className="orbit-reverse inset-6" startAngle={-90} />
       <Ring links={socials.slice(0, split)} className="inset-[24%]" startAngle={-30} />
       <Image
-        src={AVATAR}
+        src={AVATAR_URL}
         alt={name}
         width={300}
         height={300}

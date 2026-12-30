@@ -1,5 +1,7 @@
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { Oswald, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Oswald } from "next/font/google";
 import "./globals.css";
 
 const oswald = Oswald({
@@ -12,6 +14,14 @@ const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+});
+
+// Code in blog posts; preload is off because other pages never use it
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: "400",
+  preload: false,
 });
 
 // Absolute base for Open Graph URLs: explicit override, else Vercel's production domain, else local dev
@@ -50,8 +60,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${oswald.variable} ${plexSans.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${oswald.variable} ${plexSans.variable} ${plexMono.variable}`}>
+      <body>
+        {children}
+        <Analytics />
+        <SpeedInsights />
+      </body>
     </html>
   );
 }

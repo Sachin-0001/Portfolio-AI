@@ -77,3 +77,6 @@ export interface Portfolio {
 }
 
 export const portfolio = raw as Portfolio;
+
+// Served by GitHub, so a new profile picture there shows up here too
+export const AVATAR_URL = "https://avatars.githubusercontent.com/u/168210869?v=4";
