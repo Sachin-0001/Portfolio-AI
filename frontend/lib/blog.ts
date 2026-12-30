@@ -50,6 +50,24 @@ export function mediaSize(url: string): { width: number; height: number } | unde
   return m ? { width: Number(m[1]), height: Number(m[2]) } : undefined;
 }
 
+/** Longest side of the copy of the cover that link previews get. */
+export const SHARE_MAX_PX = 1200;
+
+/** The Open Graph image for a post: its cover, by way of share.jpg. Undefined without a cover. */
+export function shareImage(post: Pick<Post, 'slug' | 'title' | 'cover_url' | 'cover_alt'>) {
+  if (!post.cover_url) return undefined;
+  // Apps remember previews by address, so a new cover needs a new one
+  const version = post.cover_url.split('/').pop()!.replace(/[^a-z0-9]/gi, '').slice(0, 12);
+  const size = mediaSize(post.cover_url);
+  const scale = size ? Math.min(1, SHARE_MAX_PX / Math.max(size.width, size.height)) : 1;
+  return {
+    url: `/blogs/${post.slug}/share.jpg?v=${version}`,
+    type: 'image/jpeg',
+    alt: post.cover_alt || post.title,
+    ...(size && { width: Math.round(size.width * scale), height: Math.round(size.height * scale) }),
+  };
+}
+
 export const isVideo = (url: string) => /\.(mp4|webm)$/i.test(url.split(/[?#]/)[0]);
 
 export function youtubeId(url: string): string | undefined {

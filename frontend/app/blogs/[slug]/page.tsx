@@ -6,6 +6,7 @@ import Article from '@/components/blog/Article';
 import AuthorBio from '@/components/blog/AuthorBio';
 import { ArrowLeft } from '@/components/Icons';
 import SiteNav from '@/components/SiteNav';
+import { shareImage } from '@/lib/blog';
 import { publishedPost } from '@/lib/blog-store';
 import { portfolio } from '@/lib/portfolio';
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return { title: 'Post not found | Sachin Suresh' };
   const { title, summary: description } = post;
-  const images = post.cover_url ? [{ url: post.cover_url, alt: post.cover_alt || title }] : '/opengraph-image';
+  const images = shareImage(post) ?? '/opengraph-image';
   return {
     title: `${title} | ${portfolio.profile.name}`,
     description,
