@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { ADMIN_PATH, isFifthClick } from '@/lib/owner-shortcut';
 
 const LINKS = [
   { href: '/duel', label: 'Duel me' },
@@ -11,6 +12,7 @@ const LINKS = [
 
 export default function SiteNav() {
   const pathname = usePathname();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -27,7 +29,15 @@ export default function SiteNav() {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
-        <Link href="/" className="font-display whitespace-nowrap text-lg font-medium text-fg sm:text-xl">
+        <Link
+          href="/"
+          onClick={e => {
+            if (!isFifthClick(e.timeStamp)) return;
+            e.preventDefault();
+            router.push(ADMIN_PATH);
+          }}
+          className="font-display select-none whitespace-nowrap text-lg font-medium text-fg sm:text-xl"
+        >
           Sachin Suresh
         </Link>
         <div className="flex items-center gap-3 whitespace-nowrap text-sm sm:gap-7 sm:text-base">

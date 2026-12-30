@@ -1,10 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { ArrowLeft, ArrowUpRight, Download, Send, SocialIcon } from '@/components/Icons';
+import { ADMIN_COMMAND, ADMIN_PATH } from '@/lib/owner-shortcut';
 import type { Achievement, Experience, Project, SkillGroup, Social } from '@/lib/portfolio';
 
 type Card =
@@ -51,6 +53,7 @@ const TYPE_CHUNK = 3;
 const TYPE_TICK_MS = 12;
 
 export default function Chatbot() {
+  const router = useRouter();
   const [messages, setMessages] = useState<Message[]>([]);
   const [revealed, setRevealed] = useState<number | null>(null);
   const [input, setInput] = useState('');
@@ -115,6 +118,12 @@ export default function Chatbot() {
       const text = raw.trim();
       if (!text || isLoading) return;
 
+      if (text.toLowerCase() === ADMIN_COMMAND) {
+        setInput('');
+        router.push(ADMIN_PATH);
+        return;
+      }
+
       const history = messagesRef.current
         .filter(m => !m.isError)
         .slice(-HISTORY_TURNS)
@@ -166,7 +175,7 @@ export default function Chatbot() {
         inputRef.current?.focus();
       }
     },
-    [isLoading]
+    [isLoading, router]
   );
 
   // Questions handed over from the landing page: /chatbot?q=...
