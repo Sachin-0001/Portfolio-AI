@@ -11,7 +11,7 @@ Posts live in the `posts` table and files in the public `blog` bucket. Only the 
 
 | Name | Value |
 | --- | --- |
-| `SUPABASE_URL` | Project URL, `https://<project>.supabase.co` |
+| `SUPABASE_URL` | Project URL, `https://<project>.supabase.co`, with nothing after `.co` |
 | `SUPABASE_SECRET_KEY` | A secret key (`sb_secret_…`), or the older `service_role` key. Never the public one |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | From the OAuth app |
 | `SESSION_SECRET` | 32 or more random characters: `openssl rand -hex 32`. Changing it signs you out everywhere |

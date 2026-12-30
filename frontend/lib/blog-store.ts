@@ -9,7 +9,8 @@ export const blogConfigured = () => Boolean(process.env.SUPABASE_URL && process.
 function db() {
   const { SUPABASE_URL: url, SUPABASE_SECRET_KEY: key } = process.env;
   if (!url || !key) throw new Error('Set SUPABASE_URL and SUPABASE_SECRET_KEY to use the blog.');
-  return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  // Supabase's dashboard also shows this address ending in /rest/v1/, which the client adds itself
+  return createClient(new URL(url).origin, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }
 
 export async function publishedPosts(): Promise<Post[]> {
