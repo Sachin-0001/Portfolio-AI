@@ -49,7 +49,7 @@ function Tags({ items }: { items: string[] }) {
 export default function Home() {
   return (
     <div className="min-h-screen overflow-x-clip">
-      <SiteNav resumeUrl={profile.resume_url} />
+      <SiteNav />
 
       {/* ───────────── Hero ───────────── */}
       <section className="mx-auto max-w-6xl px-5 pb-16 pt-28 sm:px-8 md:pt-36">

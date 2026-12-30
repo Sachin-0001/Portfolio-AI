@@ -161,7 +161,7 @@ export default function DuelPage() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      <SiteNav resumeUrl={portfolio.profile.resume_url} />
+      <SiteNav />
       <main className="mx-auto max-w-6xl px-5 pb-20 pt-24 sm:px-8 sm:pb-28 sm:pt-28 md:pt-32">
         {state.kind === 'result' ? (
           <>
